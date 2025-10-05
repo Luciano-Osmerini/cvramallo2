@@ -1,0 +1,680 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Eugenia Ramallo - Arquitecta & Intendenta</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* Animaciones personalizadas */
+			@keyframes fadeInUp {
+				from {
+					opacity: 0;
+					transform: translateY(30px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			
+			@keyframes fadeInLeft {
+				from {
+					opacity: 0;
+					transform: translateX(-50px);
+				}
+				to {
+					opacity: 1;
+					transform: translateX(0);
+				}
+			}
+			
+			@keyframes fadeInRight {
+				from {
+					opacity: 0;
+					transform: translateX(50px);
+				}
+				to {
+					opacity: 1;
+					transform: translateX(0);
+				}
+			}
+			
+			@keyframes smoothFadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(20px) scale(0.9);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0) scale(1);
+				}
+			}
+			
+			@keyframes gentleGlow {
+				0%, 100% { text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+				50% { text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 30px rgba(255,255,255,0.4); }
+			}
+			
+			.animated-title {
+				opacity: 0;
+				animation: smoothFadeIn 1.2s ease-out 0.5s forwards, gentleGlow 3s ease-in-out infinite;
+			}
+			
+			.fade-in-up {
+				opacity: 0;
+				animation: fadeInUp 0.6s ease-out forwards;
+			}
+			
+			.fade-in-left {
+				opacity: 0;
+				animation: fadeInLeft 0.6s ease-out forwards;
+			}
+			
+			.fade-in-right {
+				opacity: 0;
+				animation: fadeInRight 0.6s ease-out forwards;
+			}
+			
+			.delay-1 { animation-delay: 0.3s; }
+			.delay-2 { animation-delay: 0.5s; }
+			.delay-3 { animation-delay: 1.8s; }
+			.delay-4 { animation-delay: 2.2s; }
+			.delay-5 { animation-delay: 2.6s; }
+			.delay-6 { animation-delay: 3s; }
+			
+			.hover-scale {
+				transition: transform 0.3s ease;
+			}
+			
+			.hover-scale:hover {
+				transform: scale(1.05);
+			}
+			
+			.pulse-icon {
+				animation: pulse 2s infinite;
+			}
+			
+			@keyframes pulse {
+				0% { transform: scale(1); }
+				50% { transform: scale(1.1); }
+				100% { transform: scale(1); }
+			}
+			
+			/* Estilos adicionales */
+			#footer {
+				text-align: center;
+				padding: 3em 0 2em 0;
+			}
+			
+			#footer h3 {
+				margin-bottom: 0.5em;
+				color: #ffffff;
+				font-size: 2em;
+			}
+			
+			#footer p {
+				color: #bbb;
+				margin-bottom: 1.5em;
+				font-size: 1.1em;
+			}
+			
+			/* Estilos para redes sociales en el banner */
+			.banner-social-icons {
+				margin: 1em 0 1.5em 0 !important;
+				display: flex;
+				justify-content: center;
+				gap: 1em;
+				list-style: none;
+			}
+			
+			.banner-social-icons li {
+				margin: 0;
+			}
+			
+			.banner-social-icons a {
+				font-size: 1.4em;
+				transition: all 0.3s ease;
+				display: block;
+				padding: 0.4em;
+				border-radius: 50%;
+				background: rgba(255,255,255,0.08);
+				backdrop-filter: blur(5px);
+				width: 2.2em;
+				height: 2.2em;
+				text-align: center;
+				line-height: 1.4em;
+			}
+			
+			.banner-social-icons a:hover {
+				transform: translateY(-3px) scale(1.05);
+				background: rgba(255,255,255,0.15);
+				box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+			}
+			
+			/* Colores específicos para iconos */
+			.linkedin-color {
+				color: #0077b5 !important;
+				transition: all 0.3s ease;
+			}
+			
+			.linkedin-color:hover {
+				color: #005885 !important;
+				text-shadow: 0 0 10px rgba(0, 119, 181, 0.5);
+			}
+			
+			.whatsapp-color {
+				color: #25d366 !important;
+				transition: all 0.3s ease;
+			}
+			
+			.whatsapp-color:hover {
+				color: #1da851 !important;
+				text-shadow: 0 0 10px rgba(37, 211, 102, 0.5);
+			}
+			
+			.email-color {
+				color: #ea4335 !important;
+				transition: all 0.3s ease;
+			}
+			
+			.email-color:hover {
+				color: #d23321 !important;
+				text-shadow: 0 0 10px rgba(234, 67, 53, 0.5);
+			}
+			
+			.cv-download {
+				color: #ff6b35 !important;
+				transition: all 0.3s ease;
+			}
+			
+			.cv-download:hover {
+				color: #ff8c42 !important;
+				text-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+				transform: scale(1.1);
+			}
+			
+			/* Información de contacto */
+			.contact-info {
+				margin: 2em 0;
+			}
+			
+			.contact-info p {
+				margin: 0.8em 0;
+				color: #ccc;
+				font-size: 1em;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.5em;
+			}
+			
+			.contact-info i {
+				color: #666;
+				width: 20px;
+				text-align: center;
+			}
+			
+			.spotlight:nth-child(even) {
+				background: rgba(0,0,0,0.02);
+			}
+			
+			html {
+				scroll-behavior: smooth;
+			}
+			
+			/* Animaciones dinámicas para sección experiencia */
+			@keyframes slideInFromLeft {
+				from {
+					opacity: 0;
+					transform: translateX(-100px) rotate(-5deg);
+				}
+				to {
+					opacity: 1;
+					transform: translateX(0) rotate(0deg);
+				}
+			}
+			
+			@keyframes slideInFromRight {
+				from {
+					opacity: 0;
+					transform: translateX(100px) rotate(5deg);
+				}
+				to {
+					opacity: 1;
+					transform: translateX(0) rotate(0deg);
+				}
+			}
+			
+			@keyframes bounceInFromTop {
+				0% {
+					opacity: 0;
+					transform: translateY(-80px) scale(0.8);
+				}
+				60% {
+					opacity: 1;
+					transform: translateY(10px) scale(1.05);
+				}
+				100% {
+					opacity: 1;
+					transform: translateY(0) scale(1);
+				}
+			}
+			
+			@keyframes flipInFromBottom {
+				from {
+					opacity: 0;
+					transform: translateY(50px) rotateX(-90deg);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0) rotateX(0deg);
+				}
+			}
+			
+			/* Clases de animación para experiencia */
+			.experience-img-left {
+				opacity: 0;
+				animation: slideInFromLeft 0.8s ease-out forwards;
+			}
+			
+			.experience-img-right {
+				opacity: 0;
+				animation: slideInFromRight 0.8s ease-out forwards;
+			}
+			
+			.experience-content-bounce {
+				opacity: 0;
+				animation: bounceInFromTop 1s ease-out forwards;
+			}
+			
+			.experience-content-flip {
+				opacity: 0;
+				animation: flipInFromBottom 0.8s ease-out forwards;
+			}
+			
+			/* Efectos hover mejorados para las imágenes */
+			#two .spotlight .image {
+				overflow: hidden;
+				border-radius: 10px;
+				transition: all 0.4s ease;
+			}
+			
+			#two .spotlight .image:hover {
+				transform: scale(1.05) rotate(2deg);
+				box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+			}
+			
+			#two .spotlight .image img {
+				transition: all 0.4s ease;
+			}
+			
+			#two .spotlight .image:hover img {
+				transform: scale(1.1);
+				filter: brightness(1.1) contrast(1.1);
+			}
+			
+			/* Paleta de colores profesionales */
+			
+			/* Sección Perfil Profesional - Azul corporativo suave */
+			#one.wrapper.style1 {
+				background: linear-gradient(135deg, #f8fafe 0%, #e8f2ff 100%) !important;
+				color: #2c3e50 !important;
+			}
+			
+			#one .major h2 {
+				color: #2c3e50 !important;
+			}
+			
+			#one .major p {
+				color: #5a6c7d !important;
+			}
+			
+			/* Iconos principales con colores corporativos */
+			#one .icon.style1 {
+				color: #3498db !important;
+			}
+			
+			#one .icon.style2 {
+				color: #2c3e50 !important;
+			}
+			
+			#one .icon.style3 {
+				color: #7f8c8d !important;
+			}
+			
+			/* Sección Habilidades - Gris corporativo */
+			#three.wrapper.style3 {
+				background: linear-gradient(135deg, #ecf0f1 0%, #d5dbdb 100%) !important;
+				color: #2c3e50 !important;
+			}
+			
+			#three .major h2 {
+				color: #2c3e50 !important;
+			}
+			
+			#three .major p {
+				color: #5a6c7d !important;
+			}
+			
+			#three .features li h3 {
+				color: #34495e !important;
+			}
+			
+			#three .features li p {
+				color: #5a6c7d !important;
+			}
+			
+			/* Iconos de habilidades con colores profesionales */
+			#three .icon.fa-building {
+				color: #3498db !important;
+			}
+			
+			#three .icon.fa-wrench {
+				color: #e67e22 !important;
+			}
+			
+			#three .icon.fa-shield-alt {
+				color: #27ae60 !important;
+			}
+			
+			#three .icon.fa-users {
+				color: #8e44ad !important;
+			}
+			
+			#three .icon.fa-chart-line {
+				color: #f39c12 !important;
+			}
+			
+			#three .icon.fa-handshake {
+				color: #16a085 !important;
+			}
+			
+			/* Sección CTA - Azul corporativo elegante */
+			#cta.wrapper.style4 {
+				background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%) !important;
+			}
+			
+			#cta h2 {
+				color: #ffffff !important;
+			}
+			
+			#cta p {
+				color: #bdc3c7 !important;
+			}
+			
+			/* Botones con estilo profesional */
+			.button.primary {
+				background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+				border: none !important;
+			}
+			
+			.button.primary:hover {
+				background: linear-gradient(135deg, #2980b9 0%, #21618c 100%) !important;
+			}
+			
+			.button.fit:not(.primary) {
+				background: transparent !important;
+				border: 2px solid #bdc3c7 !important;
+				color: #bdc3c7 !important;
+			}
+			
+			.button.fit:not(.primary):hover {
+				background: #bdc3c7 !important;
+				color: #2c3e50 !important;
+			}
+		</style>
+	</head>
+	<body class="landing is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header" class="alt">
+						<h1><a href="index.html">Eugenia Ramallo</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="index.html">Inicio</a></li>
+											<li><a href="#one">Perfil</a></li>
+											<li><a href="#two">Experiencia</a></li>
+											<li><a href="#three">Habilidades</a></li>
+											<li><a href="#footer">Contacto</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Banner -->
+					<section id="banner">
+						<div class="inner">
+							<h2 class="animated-title">Eugenia Ramallo</h2>
+							
+							<!-- Redes Sociales en Banner -->
+							<ul class="banner-social-icons fade-in-up delay-2">
+								<li class="hover-scale"><a href="#" class="icon brands fa-linkedin linkedin-color" title="LinkedIn"><span class="label">LinkedIn</span></a></li>
+								<li class="hover-scale"><a href="#" class="icon brands fa-whatsapp whatsapp-color" title="WhatsApp"><span class="label">WhatsApp</span></a></li>
+								<li class="hover-scale"><a href="#" class="icon solid fa-envelope email-color" title="Email"><span class="label">Email</span></a></li>
+								<li class="hover-scale"><a href="#" class="icon solid fa-download cv-download" title="Descargar CV"><span class="label">Descargar CV</span></a></li>
+							</ul>
+							
+							<p class="fade-in-up delay-3">Arquitecta & Intendenta en Call Center<br />
+							<span class="fade-in-left delay-4">Especialista en Infraestructura</span><br />
+							<span class="fade-in-right delay-5">y Gestión de Instalaciones</span></p>
+							<ul class="actions special fade-in-up delay-6">
+								<li><a href="#one" class="button primary hover-scale">Ver Perfil</a></li>
+							</ul>
+						</div>
+						<a href="#one" class="more scrolly fade-in-up delay-6">Conocer más</a>
+					</section>
+
+				<!-- One - Perfil Profesional -->
+					<section id="one" class="wrapper style1 special">
+						<div class="inner">
+							<header class="major fade-in-up">
+								<h2>Perfil Profesional<br />
+								Arquitecta e Intendenta</h2>
+								<p class="fade-in-up delay-1">Profesional recibida de Arquitecta en la Universidad Nacional de Córdoba.<br />
+								Actualmente desempeño el rol de Intendenta en un call center, encargándome de toda el área de infraestructura.</p>
+							</header>
+							<ul class="icons major">
+								<li class="fade-in-left delay-2"><span class="icon fa-building major style1 pulse-icon"><span class="label">Infraestructura</span></span></li>
+								<li class="fade-in-up delay-3"><span class="icon fa-users major style2 pulse-icon"><span class="label">Gestión</span></span></li>
+								<li class="fade-in-right delay-4"><span class="icon solid fa-wrench major style3 pulse-icon"><span class="label">Mantenimiento</span></span></li>
+							</ul>
+						</div>
+					</section>
+
+				<!-- Two - Experiencia Laboral -->
+					<section id="two" class="wrapper alt style2">
+						<section class="spotlight">
+							<div class="image experience-img-left delay-1"><img src="images/pic01.jpg" alt="Gestión de Infraestructura" /></div><div class="content experience-content-bounce delay-2">
+								<h2 class="hover-scale">Gestión de Infraestructura<br />
+								y Mantenimiento</h2>
+								<p>Encargada de toda el área de infraestructura del call center, supervisando el mantenimiento total del edificio, incluyendo sistemas eléctricos, climatización, y todas las instalaciones necesarias para el funcionamiento óptimo de las operaciones.</p>
+							</div>
+						</section>
+						<section class="spotlight">
+							<div class="image experience-img-right delay-3"><img src="images/pic02.jpg" alt="Reuniones con Clientes" /></div><div class="content experience-content-flip delay-4">
+								<h2 class="hover-scale">Reuniones con Clientes<br />
+								y Presupuestos</h2>
+								<p>Coordinación de importantes reuniones con clientes, elaboración y presentación de presupuestos para proyectos de infraestructura y mejoras en las instalaciones. Gestión de proveedores y supervisión de obras.</p>
+							</div>
+						</section>
+						<section class="spotlight">
+							<div class="image experience-img-left delay-5"><img src="images/pic03.jpg" alt="Seguridad y Prevención" /></div><div class="content experience-content-bounce delay-6">
+								<h2 class="hover-scale">Seguridad y Prevención<br />
+								de Riesgos</h2>
+								<p>Implementación y coordinación de simulacros de incendios, mantenimiento preventivo de grupos electrógenos, y supervisión de todos los protocolos de seguridad y prevención de riesgos en las instalaciones.</p>
+							</div>
+						</section>
+					</section>
+
+				<!-- Three - Habilidades y Competencias -->
+					<section id="three" class="wrapper style3 special">
+						<div class="inner">
+							<header class="major fade-in-up">
+								<h2>Habilidades y Competencias</h2>
+								<p class="fade-in-up delay-1">Combinación única de formación arquitectónica y experiencia en gestión operativa,<br />
+								con sólida experiencia en mantenimiento, seguridad y administración de instalaciones.</p>
+							</header>
+							<ul class="features">
+								<li class="icon fa-building fade-in-left delay-2 hover-scale">
+									<h3>Arquitectura</h3>
+									<p>Formación profesional en Arquitectura por la Universidad Nacional de Córdoba. Conocimientos en diseño, construcción y planificación urbana.</p>
+								</li>
+								<li class="icon solid fa-wrench fade-in-up delay-3 hover-scale">
+									<h3>Mantenimiento Preventivo</h3>
+									<p>Experiencia en mantenimiento preventivo de grupos electrógenos, sistemas de climatización y toda la infraestructura del edificio.</p>
+								</li>
+								<li class="icon solid fa-shield-alt fade-in-right delay-4 hover-scale">
+									<h3>Seguridad y Prevención</h3>
+									<p>Coordinación de simulacros de incendios, implementación de protocolos de seguridad y gestión de riesgos en instalaciones corporativas.</p>
+								</li>
+								<li class="icon solid fa-users fade-in-left delay-5 hover-scale">
+									<h3>Liderazgo de Equipos</h3>
+									<p>Experiencia en liderazgo de equipos multidisciplinarios, coordinación de proveedores y gestión de personal técnico.</p>
+								</li>
+								<li class="icon fa-chart-line fade-in-up delay-6 hover-scale">
+									<h3>Gestión de Presupuestos</h3>
+									<p>Elaboración y presentación de presupuestos para proyectos de infraestructura, negociación con proveedores y control de costos.</p>
+								</li>
+								<li class="icon fa-handshake fade-in-right delay-6 hover-scale">
+									<h3>Relaciones con Clientes</h3>
+									<p>Coordinación de reuniones importantes con clientes, presentación de propuestas y mantenimiento de relaciones comerciales estratégicas.</p>
+								</li>
+							</ul>
+						</div>
+					</section>
+
+				<!-- CTA - Contacto -->
+					<section id="cta" class="wrapper style4">
+						<div class="inner">
+							<header class="fade-in-up">
+								<h2>¿Interesado en mi perfil profesional?</h2>
+								<p class="fade-in-up delay-1">Estoy disponible para nuevas oportunidades laborales y proyectos desafiantes en el área de arquitectura, gestión de instalaciones e infraestructura.</p>
+							</header>
+							<ul class="actions stacked fade-in-up delay-2">
+								<li><a href="#footer" class="button fit primary hover-scale">Contactar</a></li>
+								<li><a href="#two" class="button fit hover-scale">Ver Experiencia</a></li>
+							</ul>
+						</div>
+					</section>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="fade-in-up">
+							<div class="contact-info">
+								<p><i class="icon solid fa-map-marker-alt"></i> Córdoba, Argentina</p>
+							</div>
+						</div>
+						
+						<ul class="copyright fade-in-up delay-1">
+							<li>&copy; 2025 Eugenia Ramallo</li><li>Portfolio Profesional</li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			
+			<!-- Script de animaciones dinámicas -->
+			<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					// Intersection Observer para activar animaciones
+					const observerOptions = {
+						threshold: 0.3,
+						rootMargin: '0px 0px -50px 0px'
+					};
+					
+					const observer = new IntersectionObserver(function(entries) {
+						entries.forEach(function(entry) {
+							if (entry.isIntersecting) {
+								// Agregar clase visible para activar animación
+								entry.target.classList.add('animate-visible');
+								
+								// Efecto de partículas en hover para imágenes
+								if (entry.target.classList.contains('image')) {
+									entry.target.addEventListener('mouseenter', function() {
+										createSparkles(this);
+									});
+								}
+							}
+						});
+					}, observerOptions);
+					
+					// Observar todos los elementos con animaciones de experiencia
+					const animatedElements = document.querySelectorAll('.experience-img-left, .experience-img-right, .experience-content-bounce, .experience-content-flip');
+					animatedElements.forEach(function(element) {
+						observer.observe(element);
+					});
+					
+					// Función para crear efecto de partículas (sparkles)
+					function createSparkles(element) {
+						const rect = element.getBoundingClientRect();
+						const sparkleCount = 8;
+						
+						for (let i = 0; i < sparkleCount; i++) {
+							const sparkle = document.createElement('div');
+							sparkle.style.cssText = `
+								position: fixed;
+								width: 4px;
+								height: 4px;
+								background: linear-gradient(45deg, #3498db, #e74c3c, #f39c12);
+								border-radius: 50%;
+								pointer-events: none;
+								z-index: 1000;
+								left: ${rect.left + Math.random() * rect.width}px;
+								top: ${rect.top + Math.random() * rect.height}px;
+								animation: sparkleFloat 1.5s ease-out forwards;
+							`;
+							
+							document.body.appendChild(sparkle);
+							
+							// Remover sparkle después de la animación
+							setTimeout(() => {
+								if (sparkle.parentNode) {
+									sparkle.parentNode.removeChild(sparkle);
+								}
+							}, 1500);
+						}
+					}
+					
+					// CSS para animación de sparkles
+					const sparkleStyle = document.createElement('style');
+					sparkleStyle.textContent = `
+						@keyframes sparkleFloat {
+							0% {
+								opacity: 1;
+								transform: translateY(0) scale(0);
+							}
+							50% {
+								opacity: 1;
+								transform: translateY(-20px) scale(1);
+							}
+							100% {
+								opacity: 0;
+								transform: translateY(-40px) scale(0);
+							}
+						}
+					`;
+					document.head.appendChild(sparkleStyle);
+				});
+			</script>
+
+	</body>
+</html>
